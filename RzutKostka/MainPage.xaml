@@ -8,8 +8,32 @@
             Padding="30,0"
             Spacing="25">
 
+            <Label Text="Wybierz ilość kostek"/>
+            
+            <HorizontalStackLayout>
+                <Stepper Value="{Binding DiceAmmount, Mode=TwoWay}" Increment="1"/>
+                <Label Text="{Binding DiceAmmount}" TextColor="White" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+            
             <Button x:Name="btnRollDice" Text="Rzuć kostką" Clicked="btnRollDice_Clicked"/>
-            <Label Text="{Binding Dice.Value}"/>
+            
+            
+            <ListView ItemsSource="{Binding DiceList}">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <HorizontalStackLayout>
+                                <Label Text="Wartość kostki nr. "/>
+                                <Label Text="{Binding Index} "/>
+                                <Label Text="to: "/>
+                                <Label Text="{Binding Value}"/>
+                            </HorizontalStackLayout>
+                            
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            
         </VerticalStackLayout>
     </ScrollView>
 
