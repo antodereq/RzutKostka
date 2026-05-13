@@ -7,7 +7,9 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            
+
+            <Button x:Name="btnRollDice" Text="Rzuć kostką" Clicked="btnRollDice_Clicked"/>
+            <Label Text="{Binding Dice.Value}"/>
         </VerticalStackLayout>
     </ScrollView>
 
