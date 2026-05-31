@@ -1,40 +1,161 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
+
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="RzutKostka.MainPage">
+             x:Class="RzutKostka.MainPage"
+             BackgroundColor="#1E1E1E">
 
     <ScrollView>
+
         <VerticalStackLayout
-            Padding="30,0"
+            Padding="30"
             Spacing="25">
 
-            <Label Text="Wybierz ilość kostek"/>
-            
-            <HorizontalStackLayout>
-                <Stepper Value="{Binding DiceAmmount, Mode=TwoWay}" Increment="1"/>
-                <Label Text="{Binding DiceAmmount}" TextColor="White" VerticalOptions="Center"/>
-            </HorizontalStackLayout>
-            
-            <Button x:Name="btnRollDice" Text="Rzuć kostką" Clicked="btnRollDice_Clicked"/>
-            
-            
-            <ListView ItemsSource="{Binding DiceList}">
+            <Label
+                Text="Rzut Kostką"
+                FontSize="32"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="White"/>
+
+            <Frame
+                BackgroundColor="#2D2D2D"
+                CornerRadius="15"
+                Padding="20"
+                BorderColor="#3A3A3A">
+
+                <VerticalStackLayout Spacing="20">
+
+                    <Label
+                        Text="Wybierz ilość kostek"
+                        FontSize="18"
+                        TextColor="White"/>
+
+                    <HorizontalStackLayout Spacing="15">
+
+                        <Stepper
+                            Value="{Binding DiceAmmount, Mode=TwoWay}"
+                            Increment="1"
+                            Minimum="1"
+                            Maximum="20"/>
+
+                        <Label
+                            Text="{Binding DiceAmmount}"
+                            FontSize="18"
+                            VerticalOptions="Center"
+                            TextColor="White"/>
+
+                    </HorizontalStackLayout>
+
+                    <Label
+                        Text="Typ kostki"
+                        FontSize="18"
+                        TextColor="White"/>
+
+                    <HorizontalStackLayout Spacing="20">
+
+                        <RadioButton 
+                            GroupName="diceType" 
+                            Content="Cyfry"
+                            CheckedChanged="RadioButton_CheckedChanged"
+                            IsChecked="True"
+                            TextColor="White"/>
+
+                        <RadioButton 
+                            GroupName="diceType" 
+                            Content="Kolory"
+                            CheckedChanged="RadioButton_CheckedChanged"
+                            TextColor="White"/>
+
+                    </HorizontalStackLayout>
+
+                    <Button
+                        x:Name="btnRollDice"
+                        Text="Rzuć kostką"
+                        Clicked="btnRollDice_Clicked"
+                        HeightRequest="55"
+                        FontSize="18"
+                        CornerRadius="12"
+                        BackgroundColor="#4F46E5"
+                        TextColor="White"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <Label
+                Text="Wyniki"
+                FontSize="24"
+                FontAttributes="Bold"
+                TextColor="White"/>
+
+            <ListView
+                ItemsSource="{Binding DiceList}"
+                BackgroundColor="Transparent"
+                SeparatorVisibility="None"
+                HasUnevenRows="True">
+
                 <ListView.ItemTemplate>
+
                     <DataTemplate>
+
                         <ViewCell>
-                            <HorizontalStackLayout>
-                                <Label Text="Wartość kostki nr. "/>
-                                <Label Text="{Binding Index} "/>
-                                <Label Text="to: "/>
-                                <Label Text="{Binding Value}"/>
-                            </HorizontalStackLayout>
-                            
+
+                            <Frame
+                                Margin="0,0,0,15"
+                                Padding="15"
+                                CornerRadius="15"
+                                BackgroundColor="#2D2D2D"
+                                BorderColor="#3A3A3A">
+
+                                <VerticalStackLayout Spacing="10">
+
+                                    <Label
+                                        Text="{Binding Index, StringFormat='Kostka nr {0}'}"
+                                        FontSize="20"
+                                        FontAttributes="Bold"
+                                        TextColor="White"/>
+
+                                    <HorizontalStackLayout Spacing="10">
+
+                                        <Label
+                                            Text="Wynik:"
+                                            FontAttributes="Bold"
+                                            TextColor="#AAAAAA"/>
+
+                                        <Label
+                                            Text="{Binding DisplayValue}"
+                                            TextColor="White"/>
+
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout Spacing="10">
+
+                                        <Label
+                                            Text="Typ:"
+                                            FontAttributes="Bold"
+                                            TextColor="#AAAAAA"/>
+
+                                        <Label
+                                            Text="{Binding Type}"
+                                            TextColor="White"/>
+
+                                    </HorizontalStackLayout>
+
+                                </VerticalStackLayout>
+
+                            </Frame>
+
                         </ViewCell>
+
                     </DataTemplate>
+
                 </ListView.ItemTemplate>
+
             </ListView>
-            
+
         </VerticalStackLayout>
+
     </ScrollView>
 
 </ContentPage>
